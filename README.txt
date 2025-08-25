@@ -1,113 +1,61 @@
-Liquibase Docker Playground
+# Liquibase + MySQL + phpMyAdmin (Docker Setup)
 
-🚀 A ready-to-use Docker setup for experimenting with Liquibase, MySQL, and phpMyAdmin.
-This project is designed for learning database migrations with Liquibase in a safe, isolated environment.
+This repository provides a **Docker-based environment** for running **Liquibase migrations** with a MySQL database and managing it through **phpMyAdmin**.
 
-Features
+## 🚀 Features
+- **MySQL Database** (containerized)
+- **phpMyAdmin** for easy DB management
+- **Liquibase** for database version control and schema migrations
+- Ready-to-use `docker-compose.yml`
 
-MySQL 8 database
+## 📂 Project Structure
+```
+.
+├── docker-compose.yml   # Docker services definition
+├── changelogs/          # Liquibase changelog files
+├── README.md            # Project documentation
+```
+*(File structure may vary depending on your setup)*
 
-phpMyAdmin UI for managing the database
+## 🛠️ Prerequisites
+- [Docker](https://docs.docker.com/get-docker/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [Liquibase CLI](https://www.liquibase.org/download)
 
-Liquibase CLI container with JDBC driver
+## ▶️ Usage
 
-Preconfigured unique ports (no conflicts with system MySQL/phpMyAdmin)
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/BaHGet/liquibase-mysql-phpmyadmin.git
+   cd liquibase-mysql-phpmyadmin
+   ```
 
-Support for SQL/XML/YAML changelogs
+2. **Start the containers**
+   ```bash
+   docker-compose up -d
+   ```
 
-Architecture
-flowchart LR
-    A[Liquibase CLI] --> B[(MySQL Database)]
-    C[phpMyAdmin UI] --> B
+3. **Access phpMyAdmin**
+   - Open: [http://localhost:8080](http://localhost:8080)
+   - Login with your MySQL credentials
 
+4. **Run Liquibase migrations**
+   ```bash
+   liquibase update
+   ```
 
-This diagram shows how Liquibase and phpMyAdmin both connect to the same MySQL container.
+   You can also run rollback, status, or validate commands as needed.
 
-Services & Ports
-Service	Host Port	Container Port	Notes
-MySQL	4306	3306	DB server (root/root)
-phpMyAdmin	8088	80	http://localhost:8088
+## ⚡ Common Issues
+- **Driver not found error (`com.mysql.jdbc.Driver`)**
+  - Ensure you are using the correct MySQL JDBC driver.
+  - Update your `liquibase.properties` to use:
+    ```properties
+    driver: com.mysql.cj.jdbc.Driver
+    ```
 
-Liquibase	–	–	Run via docker exec
-Getting Started
-1. Clone the repo
-git clone https://github.com/your-username/liquibase-docker-playground.git
-cd liquibase-docker-playground
+- **Authentication issues with GitHub**
+  - Use a Personal Access Token (PAT) instead of a password when pushing code.
 
-2. Start the containers
-docker compose up -d
-
-3. Access phpMyAdmin
-
-Open http://localhost:8088
-
-Login with:
-
-Username: root
-
-Password: root
-
-4. Run Liquibase
-
-First, enter the container:
-
-docker exec -it liquibase bash
-
-
-Then run:
-
-liquibase update
-
-Changelog Example
-
-A sample changelog.sql is provided:
-
---liquibase formatted sql
-
---changeset demo:1
-CREATE TABLE person (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(100) NOT NULL,
-  age INT
-);
-
-
-You can add more changelogs in the liquibase/ folder.
-
-Configuration
-
-Database credentials are defined in docker-compose.yml:
-
-MYSQL_ROOT_PASSWORD: root
-MYSQL_DATABASE: testdb
-MYSQL_USER: user
-MYSQL_PASSWORD: password
-
-
-Liquibase properties in liquibase/liquibase.properties:
-
-changeLogFile: changelog.sql
-url: jdbc:mysql://db:3306/testdb
-username: root
-password: root
-classpath: /liquibase/lib/mysql-connector-j-8.4.0.jar
-
-Useful Commands
-
-Restart phpMyAdmin:
-
-docker compose restart phpmyadmin
-
-
-Check logs:
-
-docker logs liquibase
-
-
-Shut down everything:
-
-docker compose down
-
-License
-
-MIT – free to use, learn, and extend. 🎉
+## 📜 License
+MIT License
