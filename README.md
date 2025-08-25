@@ -43,7 +43,7 @@ _(File structure may vary depending on your setup)_
 
 3. **Access phpMyAdmin**
 
-   - Open: [http://localhost:8080](http://localhost:8080)
+   - Open: [http://localhost:8088](http://localhost:8080)
    - Login with your MySQL credentials
 
 4. **Run Liquibase migrations**
@@ -64,8 +64,6 @@ _(File structure may vary depending on your setup)_
     driver: com.mysql.cj.jdbc.Driver
     ```
 
-- **Authentication issues with GitHub**
-  - Use a Personal Access Token (PAT) instead of a password when pushing code.
 
 ## 📜 License
 
