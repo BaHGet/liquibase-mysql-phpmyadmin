@@ -29,7 +29,7 @@ services:
       - db
 
   liquibase:
-    image: liquibase/liquibase:latest
+    image: liquibase/liquibase:4.4.2
     container_name: liquibase
     depends_on:
       - db
